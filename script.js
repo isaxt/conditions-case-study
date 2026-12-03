@@ -167,15 +167,6 @@
     st.el.addEventListener('keydown',()=>pairBadge(st));
   });
 
-  /* marquee of every screen */
-  const all=['forecast-block','sources','map-now','zone','household','appeal','decision','log','sensors','quiet','light-busy','map-wiring','forecast-farm','household-paused','quiet-preview','log-accuracy','sensors-table','light-slow','map-history','appeal-filled','forecast-home','quiet-joined','log-rules','map-priority'];
-  const mq=$('#marquee');
-  [all.slice(0,12),all.slice(12)].forEach((set,r)=>{
-    const row=document.createElement('div');row.className='mrow'+(r?' rev':'');
-    [...set,...set].forEach((n,k)=>{const im=new Image();im.src='screens/'+n+'.webp';im.loading='lazy';im.width=511;im.height=1066;im.alt=k<set.length?n.replace(/-/g,' ')+' screen':'';if(k>=set.length)im.setAttribute('aria-hidden','true');im.dataset.zoom='';row.appendChild(im);});
-    mq.appendChild(row);
-  });
-
   /* type specimen: the verdict word cycles */
   const words=[['Slow','#EC8F4D'],['Busy','#F2C85B'],['Clear','#9CC8EE'],['Very slow','#B23F36']];
   let wi=0; const tw=$('#typeWord'), td=$('#typeDot');
