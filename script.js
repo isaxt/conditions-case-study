@@ -167,6 +167,34 @@
     st.el.addEventListener('keydown',()=>pairBadge(st));
   });
 
+
+  /* stepped carousel for the review steps */
+  (function(){
+    const scene=$('#steps'); if(!scene) return;
+    const track=$('#track'), cards=$$('.stepcard',track), num=$('#stepNum'), txt=$('#stepText');
+    const words=["Zone 3 gets slowed first. Janelle sees the rule and who wrote it.",
+      "She explains what's wrong and what she'd like changed.",
+      "Her neighbors' speed readings and the clinic's schedule go in as evidence.",
+      "Partly approved: steady speed for the community groups, with reasons and 14 days to appeal.",
+      "The decision joins the public record, where anyone can read it."];
+    let i=0, timer=null, inView=false, hover=false;
+    function place(){
+      const c=cards[i], wrap=track.parentElement;
+      const x=wrap.clientWidth/2-(c.offsetLeft+c.offsetWidth/2);
+      track.style.transform='translateX('+x+'px)';
+      cards.forEach((k,j)=>k.classList.toggle('on',j===i));
+      num.textContent=4+i; txt.textContent=words[i];
+    }
+    function go(j){i=(j+cards.length)%cards.length;place();}
+    function restart(){clearInterval(timer);timer=null;if(!RM&&inView&&!hover)timer=setInterval(()=>go(i+1),3200);}
+    cards.forEach((c,j)=>c.addEventListener('click',()=>{go(j);restart();}));
+    scene.addEventListener('pointerenter',()=>{hover=true;restart();});
+    scene.addEventListener('pointerleave',()=>{hover=false;restart();});
+    new IntersectionObserver(es=>es.forEach(e=>{inView=e.isIntersecting;restart();}),{threshold:.4}).observe(scene);
+    addEventListener('resize',place);
+    place();
+  })();
+
   /* type specimen: the verdict word cycles */
   const words=[['Slow','#EC8F4D'],['Busy','#F2C85B'],['Clear','#9CC8EE'],['Very slow','#B23F36']];
   let wi=0; const tw=$('#typeWord'), td=$('#typeDot');

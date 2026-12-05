@@ -315,6 +315,45 @@ p{text-wrap:pretty}
 .beat p{margin:0;font-size:15px;line-height:1.45;color:var(--ink-2)}
 @media (max-width:900px){.beats{grid-template-columns:1fr}}
 
+
+/* the app: a journey of scenes */
+.journey{display:flex;flex-direction:column;gap:8px}
+.scene-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.scene{position:relative;overflow:hidden;border-radius:var(--radius);min-height:620px;display:flex;flex-direction:column;justify-content:space-between;padding:44px 20px 20px;isolation:isolate;background:#121A2E}
+.scene--wide{min-height:680px}
+.scene .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.scene::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,16,32,.10),rgba(10,16,32,.05) 45%,rgba(10,16,32,.72))}
+.scene--ink{background:#0F1726}
+.scene--ink::after{display:none}
+.scene .phones{flex:1;display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,48px)}
+.scene .ph{width:clamp(170px,17vw,240px);filter:drop-shadow(0 28px 34px rgba(0,0,0,.45))}
+.scene .flip.ph{filter:none}
+.scene .flip.ph .card{filter:drop-shadow(0 28px 34px rgba(0,0,0,.45))}
+.scene .flip .shadow{display:none}
+.scene .cap{display:flex;gap:12px;align-items:flex-start;color:#fff;max-width:44ch;margin-top:28px}
+.scene .cap h3{font-size:20px;margin:0 0 4px}
+.scene .cap p{margin:0;font-size:15px;line-height:1.45;color:rgba(255,255,255,.88)}
+.step{flex:none;min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:#fff;color:#0F1B2D;font-weight:600;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.scene .glow{position:absolute;width:60%;aspect-ratio:1;border-radius:50%;top:45%;left:50%;transform:translate(-50%,-50%);filter:blur(70px);opacity:.5;transition:background 1s var(--ease);z-index:-1}
+
+/* stepped carousel for the review */
+.scene--steps{padding-left:0;padding-right:0}
+.scene--steps .cap{padding:0 20px}
+.track-wrap{flex:1;display:flex;align-items:center;overflow:hidden}
+.track{display:flex;gap:28px;transition:transform .9s cubic-bezier(.65,0,.25,1);will-change:transform}
+.stepcard{margin:0;flex:none;width:clamp(170px,17vw,230px);display:flex;flex-direction:column;align-items:center;gap:12px;cursor:pointer;opacity:.45;transform:scale(.92);transition:opacity .7s var(--ease),transform .9s cubic-bezier(.65,0,.25,1)}
+.stepcard img{width:100%;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+.stepcard figcaption{font-size:14px;font-weight:500;color:#fff}
+.stepcard.on{opacity:1;transform:none}
+@media (max-width:900px){
+  .scene-row{grid-template-columns:1fr}
+  .scene,.scene--wide{min-height:0;padding-top:32px}
+  .scene .ph{width:min(46vw,200px)}
+  .scene--wide .phones{gap:12px}
+  .scene--wide .ph{width:min(40vw,190px)}
+  .stepcard{width:min(52vw,200px)}
+}
+
 /* the flow: four phones, drifting */
 .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,22px);padding:44px clamp(16px,2.5vw,36px) 40px;align-items:start;background:var(--g-sand);border:0}
 .flow figure{margin:0;display:flex;flex-direction:column;gap:12px;will-change:transform}

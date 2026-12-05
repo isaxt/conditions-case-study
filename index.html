@@ -216,28 +216,88 @@
     <section class="chapter" id="screens" data-l="busy" data-title="The app">
       <div class="chapter__head">
         <div><h2 class="words">One evening, start to finish</h2></div>
-        <p class="lede rv">The app follows one slow evening in Zone 3, from the forecast to a decision on Janelle's review. Tap a phone to flip it.</p>
+        <p class="lede rv">Twelve moments from one slow evening in Zone 3, from the first alert to the light on the router.</p>
       </div>
-      <div class="beats">
-        <article class="panel beatcard rv"><div class="stage tint-dusk">
-          <div class="flip" data-flip
-            data-frames="screens/forecast-block.webp|screens/forecast-home.webp|screens/forecast-farm.webp"
-            data-tabs="Janelle|Marcus|Amara"
-            data-alts="Forecast for Janelle's block: Slow, 4 PM to 9 PM|Forecast for Marcus's home|Forecast for Amara's farm"></div>
-          </div><div class="beat"><h3>See it coming</h3><p>The verdict and the time window come first, for each saved place.</p></div>
+      <div class="journey">
+
+        <!-- 1. heads-up -->
+        <article class="scene scene--wide rv">
+          <video class="bg" autoplay muted loop playsinline preload="metadata" poster="video/dusk-sky-poster.jpg" aria-hidden="true"><source src="video/dusk-sky.mp4" type="video/mp4"></video>
+          <div class="phones">
+            <img class="ph" src="screens/lockscreen.webp" alt="Lock screen with a Conditions alert about an evening slowdown" width="511" height="1066" loading="lazy">
+            <div class="flip ph" data-flip data-notabs data-interval="3600"
+              data-frames="screens/forecast-block.webp|screens/forecast-home.webp|screens/forecast-farm.webp"
+              data-alts="Forecast for Janelle's block: Slow, 4 PM to 9 PM|Forecast for Marcus's home|Forecast for Amara's farm"></div>
+          </div>
+          <div class="cap"><span class="step">1</span><div><h3>A heads-up before it slows</h3><p>An alert in the afternoon, then the forecast for each saved place: Janelle's block, Marcus's home, Amara's farm.</p></div></div>
         </article>
-        <article class="panel beatcard rv" style="--d:1"><div class="stage tint-blue">
-          <div class="flip" data-flip data-notabs data-interval="3800"
-            data-frames="screens/map-priority.webp|screens/zone.webp"
-            data-alts="Map showing Zone 3 is slowed first|Who decided? Zone 3 and Zone 4 with the rules behind each"></div>
-          </div><div class="beat"><h3>See who decided</h3><p>Zone 3 gets slowed first. One tap shows the rule and who wrote it.</p></div>
+
+        <!-- 2 + 3 -->
+        <div class="scene-row">
+          <article class="scene rv">
+            <video class="bg" autoplay muted loop playsinline preload="metadata" poster="video/satellite-poster.jpg" aria-hidden="true"><source src="video/satellite.mp4" type="video/mp4"></video>
+            <div class="phones">
+              <div class="flip ph" data-flip data-notabs data-interval="3400"
+                data-frames="screens/map-now.webp|screens/map-priority.webp"
+                data-alts="Map, Now tab: where it is slow|Map, Who's first tab: Zone 3 is slowed first"></div>
+            </div>
+            <div class="cap"><span class="step">2</span><div><h3>Read the map like radar</h3><p>Where it's slow now, and which zones get slowed first.</p></div></div>
+          </article>
+          <article class="scene rv" style="--d:1">
+            <img class="bg" src="img/bg-lines-dusk.webp" alt="" aria-hidden="true" loading="lazy">
+            <div class="phones">
+              <img class="ph" src="screens/sources.webp" alt="Sources: four sources on one timeline" width="511" height="1066" loading="lazy">
+            </div>
+            <div class="cap"><span class="step">3</span><div><h3>Check the sources</h3><p>The city, the provider, neighbors and data centers on one timeline.</p></div></div>
+          </article>
+        </div>
+
+        <!-- 4–8: the review, a stepped carousel -->
+        <article class="scene scene--wide scene--steps rv" id="steps">
+          <img class="bg" src="img/bg-substation.webp" alt="" aria-hidden="true" loading="lazy">
+          <div class="track-wrap"><div class="track" id="track">
+            <figure class="stepcard" data-i="0"><img src="screens/zone.webp" alt="Who decided? Zone 3 and Zone 4 with the rule behind each" width="511" height="1066" loading="lazy"><figcaption>Who decided?</figcaption></figure>
+            <figure class="stepcard" data-i="1"><img src="screens/appeal.webp" alt="Ask for a review" width="511" height="1066" loading="lazy"><figcaption>Ask for a review</figcaption></figure>
+            <figure class="stepcard" data-i="2"><img src="screens/appeal-filled.webp" alt="Ask for a review, with neighbors' readings attached as evidence" width="511" height="1066" loading="lazy"><figcaption>Add evidence</figcaption></figure>
+            <figure class="stepcard" data-i="3"><img src="screens/decision.webp" alt="Decision: partly approved, with reasons and 14 days to appeal" width="511" height="1066" loading="lazy"><figcaption>The decision</figcaption></figure>
+            <figure class="stepcard" data-i="4"><img src="screens/log.webp" alt="Public record of rules and reviews" width="511" height="1066" loading="lazy"><figcaption>On the record</figcaption></figure>
+          </div></div>
+          <div class="cap"><span class="step" id="stepNum">4</span><div><h3>Push back on the rule</h3><p id="stepText">Zone 3 gets slowed first. Janelle sees the rule and who wrote it.</p></div></div>
         </article>
-        <article class="panel beatcard rv" style="--d:2"><div class="stage tint-sand">
-          <div class="flip" data-flip data-notabs data-interval="3800"
-            data-frames="screens/appeal-filled.webp|screens/decision.webp"
-            data-alts="Ask for a review, with neighbors' readings attached|Decision: partly approved, with reasons and an appeal window"></div>
-          </div><div class="beat"><h3>Push back</h3><p>Janelle asks for a review with her neighbors' readings. The answer comes back with reasons.</p></div>
-        </article>
+
+        <!-- 9 + 10 -->
+        <div class="scene-row">
+          <article class="scene rv">
+            <video class="bg" autoplay muted loop playsinline preload="metadata" poster="video/tower-field-poster.jpg" aria-hidden="true"><source src="video/tower-field.mp4" type="video/mp4"></video>
+            <div class="phones"><img class="ph" src="screens/sensors.webp" alt="Neighbors' readings compared with the forecast" width="511" height="1066" loading="lazy"></div>
+            <div class="cap"><span class="step">9</span><div><h3>Neighbors measure too</h3><p>Speed readings only, shown next to the official forecast.</p></div></div>
+          </article>
+          <article class="scene rv" style="--d:1">
+            <img class="bg" src="img/bg-storm-city.webp" alt="" aria-hidden="true" loading="lazy">
+            <div class="phones"><img class="ph" src="screens/quiet.webp" alt="Quiet hour: neighbors pause what can wait from 7 to 8 PM" width="511" height="1066" loading="lazy"></div>
+            <div class="cap"><span class="step">10</span><div><h3>Plan a quiet hour</h3><p>Neighbors pause what can wait so the clinic and pantry stay fast.</p></div></div>
+          </article>
+        </div>
+
+        <!-- 11 + 12 -->
+        <div class="scene-row">
+          <article class="scene rv">
+            <img class="bg" src="img/bg-meter.webp" alt="" aria-hidden="true" loading="lazy">
+            <div class="phones"><img class="ph" src="screens/household-paused.webp" alt="My connection: devices using the share, with the console update paused" width="511" height="1066" loading="lazy"></div>
+            <div class="cap"><span class="step">11</span><div><h3>Make room at home</h3><p>Marcus sees what's using his share and pauses the console update.</p></div></div>
+          </article>
+          <article class="scene scene--ink rv" style="--d:1">
+            <i class="glow" id="lightGlow" style="background:#9CC8EE"></i>
+            <div class="phones">
+              <div class="flip ph" data-flip data-notabs data-interval="2800" data-glow="lightGlow"
+                data-frames="screens/light-clear.webp|screens/light-busy.webp|screens/light-slow.webp"
+                data-glows="#9CC8EE|#F2C85B|#EC8F4D"
+                data-alts="Home light, Clear|Home light, Busy|Home light, Slow"></div>
+            </div>
+            <div class="cap"><span class="step">12</span><div><h3>A light on the router</h3><p>The forecast at a glance, for people who never open the app.</p></div></div>
+          </article>
+        </div>
+
       </div>
     </section>
 
